@@ -1,0 +1,6 @@
+body { background: #f5f7fb; }
+.card { border: 0; border-radius: 12px; }
+.stat { background: white; border-radius: 12px; padding: 18px; box-shadow: 0 1px 5px #00000010; }
+.stat span { display: block; color: #667085; margin-bottom: 8px; }
+.stat strong { font-size: 1.7rem; color: #1d3557; }
+table form { display: contents; }

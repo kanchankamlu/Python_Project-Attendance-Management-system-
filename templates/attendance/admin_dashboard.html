@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div><h2>Admin / Teacher Dashboard</h2><p class="text-muted mb-0">Attendance for {{ today }}</p></div>
+  <a class="btn btn-outline-primary" href="{% url 'report' %}">Attendance Report</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="stat"><span>Total Students</span><strong>{{ student_count }}</strong></div></div>
+  <div class="col-md-4"><div class="stat"><span>Present Today</span><strong>{{ present_count }}</strong></div></div>
+  <div class="col-md-4"><div class="stat"><span>Absent Today</span><strong>{{ absent_count }}</strong></div></div>
+</div>
+<div class="alert alert-secondary">Add students and create their login accounts from the <a href="/admin/">Django Admin</a> first.</div>
+<div class="card"><div class="card-body">
+<h5>Mark Attendance</h5>
+<div class="table-responsive"><table class="table table-striped align-middle">
+<thead><tr><th>Roll No.</th><th>Student</th><th>Course</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>{% for student in students %}
+<tr>
+<form method="post" action="{% url 'mark_attendance' student.id %}">{% csrf_token %}
+<td>{{ student.roll_number }}</td><td>{{ student.user.get_full_name|default:student.user.username }}</td><td>{{ student.course }}</td>
+<td><input class="form-control form-control-sm" type="date" name="date" value="{{ today|date:'Y-m-d' }}" required></td>
+<td><select class="form-select form-select-sm" name="status"><option value="Present">Present</option><option value="Absent">Absent</option></select></td>
+<td><button class="btn btn-sm btn-primary">Save</button></td>
+</form>
+</tr>
+{% empty %}<tr><td colspan="6">No students found. Add students through Django Admin.</td></tr>{% endfor %}</tbody>
+</table></div></div></div>
+{% endblock %}
